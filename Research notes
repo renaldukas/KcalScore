@@ -1,0 +1,26 @@
+# KcalScore – Research Notes
+
+## 1. Monteiro et al. (2019)
+**Reference:** Monteiro, C.A., Cannon, G., Levy, R.B. et al. (2019) 'Ultra-processed foods: what they are and how to identify them', *Public Health Nutrition*, 22(5), pp. 936–941.
+**Notes:** NOVA is a way of sorting food into 4 groups based on how processed it is, from fresh to ultra-processed (Monteiro et al., 2019). This is useful because KcalScore uses it to take points off the Food Score for processed and ultra-processed foods.
+
+## 2. Hall et al. (2019)
+**Reference:** Hall, K.D. et al. (2019) 'Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake', *Cell Metabolism*, 30(1), pp. 67–77.
+**Notes:** n a study of 20 adults, people on an ultra-processed diet ate around 500 more calories a day and gained weight. This shows processed food leads people to eat more calories, so KcalScore helps users see whats in thier food.
+
+## 3. Lane et al. (2024)
+**Reference:** Lane, M.M. et al. (2024) 'Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses', *BMJ*, 384, e077310.
+**Notes:** A review of 45 studies with almost 10 million people found that eating more ultra-processed food was linked to 32 health problems, such as heart disease and even depression. This supports KcalScore's desire to avoid ultra-processed food.
+
+## 4. Dréano-Trécant et al. (2020)
+**Reference:** Dréano-Trécant, L. et al. (2020) 'Performance of the front-of-pack nutrition label Nutri-Score to discriminate the nutritional quality of food products: a comparative study across 8 European countries', *Nutrients*, 12(5), 1303.
+**Notes:** A study of food products from 8 European countries tested whether Nutri-Score could tell healthier and less healthy foods apart, and found that it did. This is why KcalScore uses Nutri-Scorefor its nutri points. 
+
+## Related apps
+- **MyFitnessPal:** Calorie tracker that uses barcodes aswell but no processes level
+- **Yuka:** checkes the process rating but no tracker for calories
+- **Fooducate:** callorie tracking and letter grades for foods but process doesnt affect the grade well
+
+
+## Design decision
+**Penalty values:**  the penalty values of when foods are processed for e.g -10 for proccessed or -20 for ulta processed are my choise, not taken from a paper. the research supports having a penalty, they will be tested and adjusted if needed.
