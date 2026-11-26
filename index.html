@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>KcalScore</title>
 </head>
+
 <body>
 
   <h1>KcalScore</h1>
+
   <p>Enter a barcode to see whats in your food.</p>
 
   <input type="text" id="barcode" placeholder="e.g. 1234567890123">
@@ -14,36 +17,60 @@
   <div id="result"></div>
 
   <script>
-  async function search() {
-    const barcode = document.getElementById("barcode").value;
-    const url = `https://world.openfoodfacts.org/api/v2/product/${barcode}.json`;
+    async function search() {
+      // get the barcode from the input field
+      const barcode = document.getElementById("barcode").value;
+      const url = `https://world.openfoodfacts.org/api/v2/product/${barcode}.json`;
 
-    const response = await fetch(url);
-    const data = await response.json();
+      const response = await fetch(url);
+      const data = await response.json();
+      // if there is no product found, display a message
+      if (data.status !== 1) {
+        document.getElementById("result").textContent = "Sorry, that product isn't in the database.";
+        return;
+      }
 
-    if (data.status !== 1) {
-      document.getElementById("result").textContent = "Sorry, that product isn't in the database.";
-      return;
+      const product = data.product;
+      const name = product.product_name || "Unknown";
+      const kcal = product.nutriments?.["energy-kcal_100g"] ?? "Unknown";
+      const grade = product.nutriscore_grade;
+      const nova = product.nova_group;
+
+      const points = { a: 100, b: 80, c: 60, d: 40, e: 20 };
+      const penalty = { 3: 10, 4: 20 };
+
+      let foodScore = null;
+      // calculate the food score based on the nutriscore grade and nova group
+      if (grade in points) {
+        foodScore = points[grade] - (penalty[nova] || 0);
+      }
+
+      let band = "Unavailable";
+      let colour = "#9db8a6";
+      if (foodScore !== null) {
+
+        if (foodScore >= 70) {
+          band = "High";
+          colour = "#86efac";
+        } else if (foodScore >= 40) {
+          band = "Medium";
+          colour = "#fcd34d";
+        } else {
+          band = "Low";
+          colour = "#f87171";
+        }
+      }
+      // display the results in the result div
+      document.getElementById("result").innerHTML = `
+  <h2> ${name}</h2>
+  <p> ${kcal} kcal per 100 g</p>
+  <p  style="color:${colour}; font-size:32px; font-weight:bold;">
+    Food Score: ${foodScore ?? "?"}/100 (${band})
+  </p>
+`;
     }
-
-    const product = data.product;
-    const name = product.product_name || "Unknown";
-    const kcal = product.nutriments?.["energy-kcal_100g"] ?? "Unknown";
-    const grade = product.nutriscore_grade;
-    const nova = product.nova_group;
-
-    const points = { a: 100, b: 80, c: 60, d: 40, e: 20 };
-    const penalty = { 3: 10, 4: 20 };
-
-    let foodScore = "unavailable";
-    if (grade in points) {
-      foodScore = points[grade] - (penalty[nova] || 0) + "/100";
-    }
-
-    document.getElementById("result").textContent =
-      `${name}: ${kcal} kcal per 100 g, Food Score ${foodScore}`;
-  }
   </script>
 
 </body>
+
 </html>
