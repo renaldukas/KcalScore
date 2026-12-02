@@ -3,6 +3,67 @@
 
 <head>
   <title>KcalScore</title>
+<!-- Google Fonts -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+  body {
+    background: #0e1c15;
+    color: #eef3f0;
+    font-family: Inter, sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 16px;
+  }
+  h1 {
+    font-family: "Space Grotesk", sans-serif;
+    color: #86efac;
+  }
+  p {
+    color: #9db8a6;
+  }
+  /* Style the input field */
+    input {
+    background: #15291f;
+    color: #eef3f0;
+    border: 1px solid #1f3a2c;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+    width: 60%;
+  }
+  /* Style the button */
+  button {
+    background: #86efac;
+    color: #0e1c15;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+/* Style the result div */
+    #result {
+    background: #15291f;
+    border: 1px solid #1f3a2c;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 24px;
+  }
+  
+  #result:empty {
+    display: none;
+  }
+
+    .portion {
+    margin-top: 12px;
+    color: #9db8a6;
+  }
+  #grams {
+    width: 90px;
+    margin: 0 8px;
+  }
+</style>
 </head>
 
 <body>
@@ -17,6 +78,7 @@
   <div id="result"></div>
 
   <script>
+    let currentKcal = null;
     async function search() {
       // get the barcode from the input field
       const barcode = document.getElementById("barcode").value;
@@ -33,6 +95,8 @@
       const product = data.product;
       const name = product.product_name || "Unknown";
       const kcal = product.nutriments?.["energy-kcal_100g"] ?? "Unknown";
+      // store the kcal so it can be used in the updatePortion function
+      currentKcal = typeof kcal === "number" ? kcal : null;
       const grade = product.nutriscore_grade;
       const nova = product.nova_group;
 
@@ -64,11 +128,32 @@
       document.getElementById("result").innerHTML = `
   <h2> ${name}</h2>
   <p> ${kcal} kcal per 100 g</p>
+    <div class="portion">
+    <label for="grams">Portion (g)</label>
+    <input type="number" id="grams" value="100" oninput="updatePortion()">
+    <span id="portionKcal"></span>
+  </div>
   <p  style="color:${colour}; font-size:32px; font-weight:bold;">
     Food Score: ${foodScore ?? "?"}/100 (${band})
   </p>
 `;
+// call updatePortion to calculate the kcal for the portion size
+      updatePortion();
     }
+
+        function updatePortion() {
+      const grams = Number(document.getElementById("grams").value);
+      const output = document.getElementById("portionKcal");
+
+      if (currentKcal === null) {
+        output.textContent = "Calories unavailable";
+        return;
+      }
+
+      const total = Math.round(currentKcal * grams / 100);
+      output.textContent = `= ${total} kcal`;
+    }
+
   </script>
 
 </body>
